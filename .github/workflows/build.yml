@@ -18,7 +18,13 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Create Gradle wrapper if missing
+      - - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
         run: |
           if [ ! -f "./gradlew" ]; then
             gradle wrapper --gradle-version 8.7
