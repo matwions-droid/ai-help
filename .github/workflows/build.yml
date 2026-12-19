@@ -23,8 +23,9 @@ jobs:
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
-          chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon
+          curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle.zip
+          unzip -qo /tmp/gradle.zip -d /tmp/gradle
+          /tmp/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon
 
       - name: Upload APK
         if: success()
