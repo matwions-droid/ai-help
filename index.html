@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I help</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="brand"><span class="logo">✦</span><div><b>I help</b><small>AI навчальний помічник</small></div></div><nav><button id="min" aria-label="Згорнути">—</button><button id="close" aria-label="Закрити">×</button></nav></header>
+<main>
+  <div class="status"><i></i> Віконце завжди поверх інших програм</div>
+  <label for="question">Запитання або приклад</label>
+  <textarea id="question" placeholder="Напиши запитання або натисни «Зчитати екран»…"></textarea>
+  <div class="actions"><button class="secondary" id="scan">▣ Зчитати екран</button><button class="primary" id="ask">Запитати AI</button></div>
+  <section class="answer"><div class="answer-title">Відповідь</div><div id="result">Тут з’явиться пояснення та розв’язання.</div></section>
+  <details><summary>Налаштування AI</summary><label for="key">OpenAI API key</label><input id="key" type="password" placeholder="Встав свій API key"><button class="secondary full" id="save">Зберегти ключ на цьому ПК</button><small>Ключ зберігається локально в захищеному сховищі Windows. Не надсилай його іншим.</small></details>
+  <footer>Використовуй для навчання й перевірки розуміння. Знімок екрана робиться лише після натискання кнопки.</footer>
+</main><script src="renderer.js"></script></body></html>
