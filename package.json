@@ -1,0 +1,21 @@
+{
+  "name": "i-help",
+  "version": "1.0.0",
+  "description": "Visible desktop study assistant with screen capture and AI explanations",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.matwions.ihelp",
+    "productName": "I help",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "renderer.js", "styles.css", "package.json"],
+    "win": { "target": "nsis" }
+  }
+}
