@@ -49,9 +49,9 @@ public class OverlayService extends Service {
         web.addJavascriptInterface(new Bridge(), "IHelp");
         web.loadUrl("file:///android_asset/index.html");
         int width = (int)(getResources().getDisplayMetrics().widthPixels * 0.92);
-        WindowManager.LayoutParams p = new WindowManager.LayoutParams(width, WindowManager.LayoutParams.WRAP_CONTENT,
+        WindowManager.LayoutParams p = new WindowManager.LayoutParams(width, (int)(getResources().getDisplayMetrics().density * 570),
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT);
         p.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         p.y = 70;
