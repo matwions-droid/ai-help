@@ -1,6 +1,29 @@
 const $ = id => document.getElementById(id);
 $('min').onclick = () => window.ihelp.minimize();
 $('close').onclick = () => window.ihelp.close();
+
+const defaults = { panel: '#151e2e', border: '#8064ed' };
+function applyTheme(panel, border) {
+  document.documentElement.style.setProperty('--panel-color', panel);
+  document.documentElement.style.setProperty('--border-color', border);
+  $('panelColor').value = panel;
+  $('borderColor').value = border;
+}
+function loadTheme() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('ihelp-theme') || '{}'); } catch {}
+  applyTheme(saved.panel || defaults.panel, saved.border || defaults.border);
+}
+function saveTheme() {
+  const theme = { panel: $('panelColor').value, border: $('borderColor').value };
+  applyTheme(theme.panel, theme.border);
+  localStorage.setItem('ihelp-theme', JSON.stringify(theme));
+}
+$('panelColor').addEventListener('input', saveTheme);
+$('borderColor').addEventListener('input', saveTheme);
+$('resetTheme').onclick = () => { applyTheme(defaults.panel, defaults.border); localStorage.removeItem('ihelp-theme'); };
+loadTheme();
+
 $('save').onclick = async () => {
   const key = $('key').value.trim();
   if (!key) return setResult('Спочатку встав API key.');
@@ -8,25 +31,26 @@ $('save').onclick = async () => {
   catch(e) { setResult(e.message); }
 };
 $('scan').onclick = async () => {
-  setResult('Зчитую видимий екран…');
+  setStatus('Зчитую екран…');
   try {
     const image = await window.ihelp.captureScreen();
     $('question').dataset.screen = image;
-    setResult('Знімок готовий. Натисни «Запитати AI», щоб отримати пояснення.');
-  } catch(e) { setResult(e.message); }
+    setStatus('Знімок готовий. Натисни «Запитати AI».');
+  } catch(e) { setStatus('Не вдалося зчитати екран.'); setResult(e.message); }
 };
 $('ask').onclick = async () => {
   const question = $('question').value.trim();
   const image = $('question').dataset.screen;
-  if (!question && !image) return setResult('Напиши запитання або зчитай екран.');
+  if (!question && !image) return setResult('Напиши запитання або спочатку зчитай екран.');
   const key = await window.ihelp.getKey();
-  if (!key) return setResult('Додай OpenAI API key у налаштуваннях.');
-  setResult('AI аналізує запит…');
+  if (!key) return setResult('Додай OpenAI API key у налаштуваннях AI.');
+  setStatus('Думаю…');
+  setResult('Аналізую запит і вміст екрана…');
   try {
     const content = [];
     if (question) content.push({type:'input_text', text:question});
     if (image) content.push({type:'input_image', image_url:image});
-    content.push({type:'input_text', text:'Поясни українською. Якщо це навчальний приклад, покажи зрозумілі кроки та перевірку відповіді. Якщо на зображенні кілька завдань, уточни або розбери їх послідовно.'});
+    content.push({type:'input_text', text:'Відповідай українською, чітко й зрозуміло. Якщо це навчальне завдання, поясни логіку крок за кроком.'});
     const response = await fetch('https://api.openai.com/v1/responses', {
       method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
       body:JSON.stringify({model:'gpt-4.1-mini',input:[{role:'user',content}]})
@@ -35,6 +59,9 @@ $('ask').onclick = async () => {
     if (!response.ok) throw new Error(data.error?.message || 'Помилка запиту до AI.');
     const answer = data.output?.flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('\n') || 'AI не повернув текстову відповідь.';
     setResult(answer);
-  } catch(e) { setResult('Помилка: '+e.message); }
+    setStatus('Готово');
+    delete $('question').dataset.screen;
+  } catch(e) { setStatus('Сталася помилка'); setResult('Помилка: '+e.message); }
 };
 function setResult(text) { $('result').textContent = text; }
+function setStatus(text) { $('statusText').textContent = text; }
