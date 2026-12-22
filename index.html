@@ -1,13 +1,19 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I help</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header><div class="brand"><span class="logo">✦</span><div><b>I help</b><small>AI навчальний помічник</small></div></div><nav><button id="min" aria-label="Згорнути">—</button><button id="close" aria-label="Закрити">×</button></nav></header>
+<header><div class="brand"><span class="logo">✦</span><div><b>I help</b><small>AI помічник на екрані</small></div></div><nav><button id="min" aria-label="Згорнути">—</button><button id="close" aria-label="Закрити">×</button></nav></header>
 <main>
-  <div class="status"><i></i> Віконце завжди поверх інших програм</div>
+  <div class="status"><i></i> <span id="statusText">Віконце завжди поверх інших програм</span></div>
   <label for="question">Запитання або приклад</label>
   <textarea id="question" placeholder="Напиши запитання або натисни «Зчитати екран»…"></textarea>
   <div class="actions"><button class="secondary" id="scan">▣ Зчитати екран</button><button class="primary" id="ask">Запитати AI</button></div>
-  <section class="answer"><div class="answer-title">Відповідь</div><div id="result">Тут з’явиться пояснення та розв’язання.</div></section>
-  <details><summary>Налаштування AI</summary><label for="key">OpenAI API key</label><input id="key" type="password" placeholder="Встав свій API key"><button class="secondary full" id="save">Зберегти ключ на цьому ПК</button><small>Ключ зберігається локально в захищеному сховищі Windows. Не надсилай його іншим.</small></details>
-  <footer>Використовуй для навчання й перевірки розуміння. Знімок екрана робиться лише після натискання кнопки.</footer>
+  <section class="answer"><div class="answer-title">Відповідь AI</div><div id="result">Тут з’явиться пояснення. Натисни «Зчитати екран», щоб передати знімок екрана для аналізу.</div></section>
+  <details>
+    <summary>Налаштування вигляду</summary>
+    <div class="color-row"><label for="panelColor">Колір вікна</label><input id="panelColor" type="color" value="#151e2e"></div>
+    <div class="color-row"><label for="borderColor">Колір обводки</label><input id="borderColor" type="color" value="#8064ed"></div>
+    <button class="secondary full" id="resetTheme">Скинути кольори</button>
+  </details>
+  <details><summary>Налаштування AI</summary><label for="key">OpenAI API key</label><input id="key" type="password" placeholder="Встав свій API key"><button class="secondary full" id="save">Зберегти ключ на цьому ПК</button><small>Ключ зберігається локально в захищеному сховищі Windows. Не публікуй його в GitHub.</small></details>
+  <footer>Знімок екрана робиться лише після натискання кнопки. Перед надсиланням перевір, чи на екрані немає приватної інформації.</footer>
 </main><script src="renderer.js"></script></body></html>
